@@ -1,0 +1,24 @@
+# Security headers for Cloudflare Pages static responses.
+# https://developers.cloudflare.com/pages/configuration/headers/
+#
+# HSTS: includeSubDomains also covers app.ramosmap.com (already HTTPS; the app
+# already sends HSTS with preload). Do not add `preload` here — that is an
+# irreversible owner decision for the HSTS preload list.
+#
+# script-src hash: Astro inlines the SiteHeader mobile-menu module on every
+# page (`<script type="module">…</script>`). Recompute the sha256 if that
+# script changes. JSON-LD on /faq/ is application/ld+json (not executed).
+# style-src 'unsafe-inline': Astro emits a unique scoped <style> block per
+# page; hashing those would rot on every layout tweak. No inline event
+# handlers or style attributes.
+# form-action 'self': no forms today; mailto: is used only as <a href>.
+
+/*
+  ! Access-Control-Allow-Origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), hid=(), idle-detection=(), interest-cohort=(), magnetometer=(), microphone=(), midi=(), payment=(), serial=(), usb=(), xr-spatial-tracking=(), browsing-topics=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-8ggIfyRH8Uz224HXNzHD6Awf7V755Gey2MiSPAIf61E='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
