@@ -18,7 +18,7 @@ npm install
 npm run dev
 ```
 
-Requires **Node 20+**.
+Requires **Node 22+**.
 
 ```bash
 npm run build    # output → dist/
@@ -31,7 +31,7 @@ npm run preview  # preview production build
 |--------|--------|
 | Build command | `npm run build` |
 | Build output directory | `dist` |
-| Node version | `20` |
+| Node version | `22` |
 
 Site: `https://ramosmap.com`. App: `https://app.ramosmap.com`.
 
